@@ -1,0 +1,55 @@
+VISUAL ENHANCEMENT — VERIFICATION REPORT
+
+Changed files
+- twin3d/scene.js: shared scene materials, geometry, lighting, camera presets,
+  selection/focus inspector, restrained overlays, modeled-path wording.
+- style.css: standalone dashboard presentation and scene viewport sizing.
+- streamlit_app.py: CSS string only; all executable Python behavior preserved.
+- index.html: description clarifies that task paths are modeled, not verified outcomes.
+
+Protected files
+All other original files are byte-identical, including all physics / ANN / fuzzy /
+ANFIS / policy modules, validation scripts, app.js replay logic, CSV, web_data.js,
+Streamlit iframe protocol, optional model configuration, bundled Three.js,
+OrbitControls, GLTFLoader, licenses, all seven supplied .pyc files, and git metadata.
+Original archive contains seven .pyc files (not two); all seven were preserved.
+
+Validation performed
+1. Original versus enhanced engine: seed 42 and seed 7, initial SOC 25%,
+   10,080 steps each (seven days). All 38 columns exactly equal; generated CSV
+   text exactly equal for each pair. Includes decisions, SOC, energy, latency,
+   solar output, CPU/server load, and network metrics. Tests ran in memory;
+   original historical files were never regenerated or overwritten.
+2. Streamlit Python AST identical after normalizing only its CSS string.
+3. node --check: shared scene JavaScript passed.
+4. Scripted scene test using real bundled Three.js geometry with mocked DOM,
+   renderer and OrbitControls: eight records across the week, finite geometry,
+   six camera presets, five selectable equipment labels, input immutability,
+   LOCAL stages without network traversal, OFFLOAD gateway traversal passed.
+5. Original-to-final byte comparison: only the four listed source files differ.
+   VISUAL_PROTECTED_SHA256.json contains hashes of every untouched original file.
+
+Honest limits
+The supplied schema has no execution outcome, rejection, transmission-failure,
+or deadline-expiry columns. No outcomes were invented or inferred from PER.
+The return path remains an illustration supported by the existing timing model,
+and is explicitly labeled modeled. Outcome reads 'Not exported'. Unknown
+execution decisions do not animate an invented local or offload path.
+
+Real-browser visual/interaction QA was NOT completed: Chromium is absent and
+its installation download failed. The scripted test does not establish visual
+layout, real WebGL performance, pointer controls, or live Streamlit behavior.
+Optional external GLB files were not supplied; their loader is retained and
+telemetry meshes are preserved on model substitution, but GLB rendering is untested.
+
+Use
+Extract the complete folder, then run your usual command:
+  streamlit run streamlit_app.py
+Standalone: open index.html, or serve the folder with python -m http.server 8000.
+Open the 3D Twin tab and use the existing playback controls.
+Drag rotates; right-drag pans; wheel zooms. Reset / ISO restores the overview.
+Click a label or equipment to inspect; double-click equipment to focus.
+Front, Side, Top, Energy and Network presets are available.
+Animation stage duration is illustrative, not a simulation clock or new latency.
+Before presenting, check both viewers at your display size and step through a
+LOCAL and an OFFLOAD record. All original launch and data-generation commands remain.
